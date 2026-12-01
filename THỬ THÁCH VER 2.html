@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thử thách 6A3 🎯✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lobster&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --pink-50: #fff5f9;
+      --pink-100: #ffe6f0;
+      --pink-200: #ffd3e3;
+      --pink-300: #ffb8d0;
+      --pink-400: #ff9cb8;
+      --pink-500: #f06ba0;
+      --pink-600: #c94a83;
+      --purple-400: #b77cff;
+      --purple-500: #9d5ce6;
+      --purple-600: #7c3aed;
+      --text: #4a1d3f;
+      --text-soft: #7b4a68;
+      --white: #ffffff;
+      --green: #c8f0d5;
+      --green-text: #1c6b3d;
+      --green-border: #6fcf8f;
+      --red: #ffc4d1;
+      --red-text: #a0143b;
+      --red-border: #ff8fa3;
+      --shadow: 0 10px 30px rgba(240, 107, 160, 0.25);
+      --shadow-soft: 0 6px 18px rgba(240, 107, 160, 0.16);
+      --font-title: 'Lobster', 'Baloo 2', cursive;
+      --font-body: 'Aptos Display', 'Aptos', 'Be Vietnam Pro', 'Segoe UI',
+        system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff0f7 0%, #ffe0ee 40%, #f3e6ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+      letter-spacing: 0.1px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before,
+    body::after {
+      content: '✨';
+      position: fixed;
+      font-size: 90px;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      animation: float 6s ease-in-out infinite;
+    }
+    body::before { top: 6%; left: 4%; transform: rotate(-15deg); }
+    body::after {
+      content: '🎯';
+      bottom: 5%; right: 5%;
+      font-size: 110px;
+      animation-delay: 2s;
+      transform: rotate(12deg);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-15deg); }
+      50% { transform: translateY(-16px) rotate(-10deg); }
+    }
+
+    /* ============ MATH RENDERING ============ */
+    .overline {
+      text-decoration: overline;
+      text-decoration-thickness: 2px;
+      padding-top: 3px;
+      display: inline-block;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.9em;
+      line-height: 1.05;
+      margin: 0 4px;
+      position: relative;
+      top: -0.06em;
+      font-weight: 700;
+    }
+    .frac .num {
+      border-bottom: 1.6px solid currentColor;
+      padding: 0 5px 2px;
+    }
+    .frac .den { padding: 2px 5px 0; }
+    sup {
+      font-size: 0.72em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    /* ============ LAYOUT ============ */
+    #app {
+      width: 100%;
+      max-width: 880px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow);
+      padding: 30px 32px 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen { display: none; animation: fadeIn 0.35s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ TITLE ============ */
+    .title {
+      font-family: var(--font-title);
+      font-size: 2.6rem;
+      text-align: center;
+      color: var(--pink-600);
+      margin-bottom: 6px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
+    }
+    .title .badge-6a3 {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff;
+      padding: 2px 16px 4px;
+      border-radius: 14px;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 1.3rem;
+      transform: translateY(-6px);
+      box-shadow: 0 4px 10px rgba(240, 107, 160, 0.4);
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 30px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+      letter-spacing: 0.3px;
+    }
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 22px rgba(240, 107, 160, 0.35);
+    }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500) 60%, var(--purple-500));
+      color: #fff;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--pink-600);
+      border: 2px solid var(--pink-200);
+    }
+    .btn.small { padding: 8px 18px; font-size: 0.9rem; }
+    .center { text-align: center; }
+
+    /* ============ WELCOME ============ */
+    .welcome-card { text-align: center; }
+    .welcome-emoji {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .welcome-desc {
+      background: linear-gradient(135deg, #fff8fc, #f7ecff);
+      border: 1.5px dashed var(--pink-300);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin: 18px 0 22px;
+      color: var(--text-soft);
+      font-size: 1rem;
+      line-height: 1.8;
+      text-align: left;
+      font-weight: 600;
+    }
+    .welcome-desc strong { color: var(--pink-600); font-weight: 800; }
+    .round-badge {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid var(--pink-200);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-weight: 800;
+      color: var(--pink-600);
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    /* ============ QUIZ ============ */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: #fff;
+      border: 2px solid var(--pink-200);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-weight: 700;
+      color: var(--pink-600);
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-soft);
+    }
+    #timer {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.6px;
+    }
+
+    .question-text {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      border: 2px solid var(--pink-100);
+      box-shadow: var(--shadow-soft);
+      color: var(--text);
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .option-btn {
+      font-family: var(--font-body);
+      background: #fff;
+      border: 2px solid var(--pink-200);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+      box-shadow: 0 3px 0 rgba(255, 182, 208, 0.4);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pink-400);
+      background: var(--pink-50);
+      transform: translateY(-1px);
+    }
+    .option-btn.selected {
+      border-color: var(--pink-500);
+      background: var(--pink-100);
+      box-shadow: 0 0 0 3px rgba(240, 107, 160, 0.18);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--pink-100);
+      color: var(--pink-600);
+      font-weight: 800;
+      flex-shrink: 0;
+      font-size: 1.05rem;
+    }
+    .option-btn.selected .option-letter {
+      background: var(--pink-500);
+      color: #fff;
+    }
+
+    /* ==== Feedback đúng/sai ==== */
+    .option-btn.correct {
+      border-color: var(--green-border);
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(111, 207, 143, 0.25);
+      color: var(--green-text);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--green-border);
+      color: #fff;
+    }
+    .option-btn.wrong {
+      border-color: var(--red-border);
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(255, 143, 163, 0.25);
+      color: var(--red-text);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--red-border);
+      color: #fff;
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .feedback {
+      min-height: 28px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding: 4px 8px;
+      margin-bottom: 12px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .feedback.correct { color: var(--green-text); }
+    .feedback.wrong { color: var(--red-text); }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* ============ RESULT / LEADERBOARD / REVIEW ============ */
+    .result-box {
+      text-align: center;
+      background: #fff;
+      border-radius: 24px;
+      padding: 26px 22px;
+      border: 2px solid var(--pink-100);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+    .result-score {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--pink-600);
+      line-height: 1.1;
+      font-family: var(--font-body);
+    }
+    .result-label {
+      color: var(--text-soft);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .result-time {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--pink-50);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-weight: 700;
+      color: var(--pink-600);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 18px 0 20px;
+      text-align: left;
+    }
+    .input-group label {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .input-group input {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--pink-200);
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border 0.2s;
+    }
+    .input-group input:focus {
+      border-color: var(--pink-500);
+      box-shadow: 0 0 0 3px rgba(240, 107, 160, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      margin: 16px 0 20px;
+    }
+    th {
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      padding: 0 12px 4px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    td {
+      background: #fff;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    tr td:first-child {
+      border-radius: 14px 0 0 14px;
+      font-weight: 800;
+      color: var(--pink-600);
+      width: 60px;
+      text-align: center;
+    }
+    tr td:last-child { border-radius: 0 14px 14px 0; }
+    .rank-1 td { background: #ffeeb8; }
+    .rank-2 td { background: #f1f1f1; }
+    .rank-3 td { background: #ffdcc2; }
+
+    .review-item {
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border: 2px solid var(--pink-100);
+      box-shadow: var(--shadow-soft);
+    }
+    .review-question {
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.6;
+      font-size: 1.04rem;
+    }
+    .review-options {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .review-option {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--pink-50);
+      border: 1.5px solid transparent;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    .review-option.correct {
+      background: var(--green);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 800;
+    }
+    .review-option.wrong {
+      background: var(--red);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 800;
+    }
+    .review-option.user-pick {
+      outline: 2px dashed var(--pink-500);
+      outline-offset: 1px;
+    }
+    .explanation {
+      background: #fff8fc;
+      border-left: 4px solid var(--pink-400);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+      font-weight: 600;
+    }
+    .explanation strong { color: var(--pink-600); font-weight: 800; }
+
+    .end-box { text-align: center; padding: 20px 10px; }
+    .end-box .big-emoji {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    @media (max-width: 600px) {
+      #app { padding: 20px 16px 26px; border-radius: 24px; }
+      .title { font-size: 2rem; }
+      .title .badge-6a3 { font-size: 1rem; transform: translateY(-4px); padding: 2px 12px 3px; }
+      .question-text { font-size: 1rem; padding: 18px; }
+      .option-btn { font-size: 0.94rem; padding: 12px 14px; }
+      .quiz-header { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ===== WELCOME ===== -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-card">
+        <div class="welcome-emoji">🎯✨</div>
+        <h1 class="title">Thử thách <span class="badge-6a3">6A3</span></h1>
+        <p class="subtitle">Chọn đáp án đúng – Nhận điểm – Leo bảng xếp hạng!</p>
+        <div class="round-badge" id="welcomeRound">Lượt chơi: 1 / 7</div>
+        <div class="welcome-desc">
+          <p>🌸 Mỗi lượt có <strong>5 câu hỏi</strong> được chọn ngẫu nhiên.</p>
+          <p>⏱ Đồng hồ <strong>đếm xuôi</strong> từ 00:00 – không giới hạn thời gian, chơi thong thả.</p>
+          <p>✅ Chọn xong sẽ <strong>hiện ngay ĐÚNG / SAI</strong> để bạn biết kết quả tức thì.</p>
+          <p>🏆 Sau khi kết thúc, nhập tên đội để lưu <strong>xếp hạng</strong>.</p>
+          <p>📚 Xem lại đáp án và <strong>giải thích chi tiết</strong> sau mỗi lượt.</p>
+          <p>🔁 Chơi liên tiếp <strong>7 lượt</strong> – không trùng câu hỏi!</p>
+        </div>
+        <button class="btn primary" onclick="startRound()">🚀 Bắt đầu lượt chơi</button>
+        <div style="margin-top:14px;">
+          <button class="btn secondary small" onclick="resetGame()">🔄 Chơi lại từ đầu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ ===== -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <span class="pill" id="quizRound">Lượt 1/7</span>
+        <span class="pill" id="timer">⏱ 00:00</span>
+        <span class="pill" id="quizProgress">Câu 1/5</span>
+      </div>
+      <div id="questionText" class="question-text"></div>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="quiz-footer">
+        <button id="nextBtn" class="btn primary" style="display:none;">Câu tiếp theo</button>
+        <button id="endEarlyBtn" class="btn secondary" onclick="confirmEndEarly()">⏹ Kết thúc lượt</button>
+      </div>
+    </section>
+
+    <!-- ===== RESULT ===== -->
+    <section id="screen-result" class="screen">
+      <div class="result-box">
+        <div class="result-label">Kết quả lượt chơi</div>
+        <div class="result-score" id="resultScore">0/5</div>
+        <div class="result-time" id="resultTime">⏱ 00:00</div>
+      </div>
+      <div class="input-group">
+        <label for="teamName">🏷️ Nhập tên đội của bạn:</label>
+        <input type="text" id="teamName" placeholder="Ví dụ: Đội 6A3 Siêu Sao" maxlength="30" />
+      </div>
+      <div class="center">
+        <button class="btn primary" onclick="saveResult()">💾 Lưu kết quả & Xem xếp hạng</button>
+      </div>
+    </section>
+
+    <!-- ===== LEADERBOARD ===== -->
+    <section id="screen-leaderboard" class="screen">
+      <h2 style="text-align:center; color:var(--pink-600); margin-bottom:6px; font-weight:800;">🏆 Bảng xếp hạng</h2>
+      <p class="subtitle" style="margin-bottom:10px;">Điểm cao hơn xếp trước – cùng điểm thì thời gian ngắn hơn thắng</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>Đội</th>
+            <th>Điểm</th>
+            <th>Thời gian</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <div class="center">
+        <button class="btn primary" onclick="showReview()">📖 Xem lại 5 câu hỏi</button>
+      </div>
+    </section>
+
+    <!-- ===== REVIEW ===== -->
+    <section id="screen-review" class="screen">
+      <h2 style="text-align:center; color:var(--pink-600); margin-bottom:16px; font-weight:800;">📖 Xem lại & Giải thích</h2>
+      <div id="reviewList"></div>
+      <div class="center" style="margin-top:8px;">
+        <button class="btn primary" id="nextRoundBtn" onclick="nextRound()">➡️ Lượt chơi tiếp theo</button>
+      </div>
+    </section>
+
+    <!-- ===== END ===== -->
+    <section id="screen-end" class="screen">
+      <div class="end-box">
+        <div class="big-emoji">🎉🏆🎉</div>
+        <h2 style="color:var(--pink-600); margin-bottom:8px; font-weight:800;">Đã hoàn thành 7 lượt chơi!</h2>
+        <p class="subtitle">Cảm ơn các bạn đã tham gia Thử thách 6A3. Hãy chơi lại từ đầu để tiếp tục nhé!</p>
+        <button class="btn primary" onclick="resetGame()">🔄 Chơi lại từ đầu</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ============================================================
+    //  NGÂN HÀNG CÂU HỎI
+    // ============================================================
+    const bank = [
+      {
+        id: 1,
+        question: `Phát biểu nào sau đây đúng?`,
+        options: [`−3 &gt; −2`, `−5 &lt; −3`, `−2 &gt; 0`, `−4 &gt; 1`],
+        answer: 1,
+        explanation: `Trên trục số, −5 nằm bên trái −3 nên −5 &lt; −3. Các phát biểu còn lại đều sai.`
+      },
+      {
+        id: 2,
+        question: `Cho số M = <span class="overline">16*0</span>. Chữ số thích hợp ở vị trí dấu * để M chia hết cho cả 3, 5 và 7 là:`,
+        options: [`2`, `8`, `4`, `5`],
+        answer: 1,
+        explanation: `M tận cùng là 0 nên M chia hết cho 5. Để M chia hết cho 3 và 7 thì M phải chia hết cho 21. Thử * = 8: 1680 = 21 × 80 (thỏa mãn). Vậy chữ số cần điền là 8.`
+      },
+      {
+        id: 3,
+        question: `Nếu a ⋮ 5 và b ⋮ 5 (với a &gt; b) thì:`,
+        options: [`(a + b) ⋮ 5`, `(a − b) ⋮ 5`, `(2a − b) ⋮ 5`, `Cả A, B, C đúng`],
+        answer: 3,
+        explanation: `Vì a ⋮ 5 và b ⋮ 5 nên a + b, a − b và 2a − b đều chia hết cho 5.`
+      },
+      {
+        id: 4,
+        question: `Nếu M = 12a + 14b thì:`,
+        options: [`M ⋮ 4`, `M ⋮ 2`, `M ⋮ 12`, `M ⋮ 14`],
+        answer: 1,
+        explanation: `M = 2(6a + 7b) nên M luôn chia hết cho 2. Các khả năng còn lại không luôn đúng với mọi a, b.`
+      },
+      {
+        id: 5,
+        question: `Nếu a ⋮ m và b ⋮ m với m ∈ ℕ* thì:`,
+        options: [
+          `m là bội chung của a và b`,
+          `m là ước chung của a và b`,
+          `m = ƯCLN(a, b)`,
+          `m = BCNN(a, b)`
+        ],
+        answer: 1,
+        explanation: `a ⋮ m nghĩa là m là ước của a. Tương tự m là ước của b. Vậy m là ước chung của a và b.`
+      },
+      {
+        id: 6,
+        question: `m là số tự nhiên nhỏ nhất khác 0 mà m đều chia hết cho cả a và b thì:`,
+        options: [`m ∈ BC(a, b)`, `m ∈ ƯC(a, b)`, `m = ƯCLN(a, b)`, `m = BCNN(a, b)`],
+        answer: 3,
+        explanation: `Số nhỏ nhất khác 0 chia hết cho cả a và b chính là bội chung nhỏ nhất của a và b, tức m = BCNN(a, b).`
+      },
+      {
+        id: 7,
+        question: `Trong các tập hợp sau, tập hợp nào có các phần tử đều là số nguyên tố?`,
+        options: [`{1; 3; 5; 7; 11}`, `{3; 5; 7; 11; 29}`, `{3; 5; 7; 11; 111}`, `{0; 3; 5; 7; 13}`],
+        answer: 1,
+        explanation: `Số 1 không phải số nguyên tố; 111 = 3 × 37 không nguyên tố; 0 không nguyên tố. Chỉ tập {3; 5; 7; 11; 29} gồm toàn số nguyên tố.`
+      },
+      {
+        id: 8,
+        question: `Các ước nguyên tố của 18 là:`,
+        options: [`{1; 2; 3; 6; 9; 18}`, `{1; 3; 9}`, `{1; 2; 3}`, `{2; 3}`],
+        answer: 3,
+        explanation: `Phân tích 18 = 2 × 3². Các ước nguyên tố của 18 là 2 và 3.`
+      },
+      {
+        id: 9,
+        question: `Tìm ước chung của 9 và 15:`,
+        options: [`{1; 3}`, `{0; 3}`, `{1; 5}`, `{1; 3; 9}`],
+        answer: 0,
+        explanation: `Ư(9) = {1; 3; 9}, Ư(15) = {1; 3; 5; 15}. Vậy ƯC(9, 15) = {1; 3}.`
+      },
+      {
+        id: 10,
+        question: `Tìm ƯCLN(16; 32; 112):`,
+        options: [`4`, `8`, `16`, `32`],
+        answer: 2,
+        explanation: `16 = 2⁴, 32 = 2⁵, 112 = 2⁴ × 7. ƯCLN = 2⁴ = 16.`
+      },
+      {
+        id: 11,
+        question: `Số tự nhiên a lớn nhất thỏa mãn 90 ⋮ a và 135 ⋮ a là:`,
+        options: [`15`, `30`, `45`, `60`],
+        answer: 2,
+        explanation: `a = ƯCLN(90, 135). Ta có 90 = 2 × 3² × 5, 135 = 3³ × 5, suy ra ƯCLN = 3² × 5 = 45.`
+      },
+      {
+        id: 12,
+        question: `Trong hai số sau, hai số nào là hai số nguyên tố cùng nhau?`,
+        options: [`2 và 6`, `3 và 10`, `6 và 9`, `15 và 33`],
+        answer: 1,
+        explanation: `ƯCLN(3, 10) = 1 nên 3 và 10 là hai số nguyên tố cùng nhau.`
+      },
+      {
+        id: 14,
+        question: `Học sinh lớp 6D khi xếp hàng 2, hàng 3, hàng 6, hàng 8 đều vừa đủ hàng. Biết số học sinh lớp đó trong khoảng từ 40 đến 60. Số học sinh của lớp 6D là:`,
+        options: [`48`, `54`, `60`, `72`],
+        answer: 0,
+        explanation: `Số học sinh là bội chung của 2, 3, 6, 8. BCNN(2; 3; 6; 8) = 24. Bội chung trong khoảng 40 – 60 chỉ có 48. Vậy lớp 6D có 48 học sinh.`
+      },
+      {
+        id: 15,
+        question: `Trong các khẳng định sau, khẳng định nào đúng?`,
+        options: [
+          `BCNN của a và b là số nhỏ nhất trong tập hợp bội chung của a và b`,
+          `BCNN(a, b, 1) = BCNN(a, b)`,
+          `Nếu m ⋮ n thì BCNN(m, n) = n`,
+          `Nếu ƯCLN(x, y) = 1 thì BCNN(x, y) = 1`
+        ],
+        answer: 1,
+        explanation: `Đáp án B đúng vì số 1 không làm thay đổi bội chung nhỏ nhất. Đáp án A thiếu điều kiện "khác 0". Đáp án C sai (phải là BCNN(m, n) = m). Đáp án D sai (phải là BCNN(x, y) = x × y).`
+      },
+      {
+        id: 16,
+        question: `Trong các tập hợp sau, tập hợp nào có các phần tử được xếp theo thứ tự tăng dần?`,
+        options: [
+          `{2; −17; 5; 1; −2; 0}`,
+          `{−2; −17; 0; 1; 2; 5}`,
+          `{−17; −2; 0; 1; 2; 5}`,
+          `{0; 1; 2; 5; −17}`
+        ],
+        answer: 2,
+        explanation: `Sắp xếp tăng dần: −17 &lt; −2 &lt; 0 &lt; 1 &lt; 2 &lt; 5. Vậy chọn C.`
+      },
+      {
+        id: 17,
+        question: `Sắp xếp các số nguyên 2; −17; 5; 1; −2; 0 theo thứ tự giảm dần là:`,
+        options: [
+          `5; 2; 1; 0; −2; −17`,
+          `−17; −2; 0; 1; 2; 5`,
+          `−17; 5; 2; −2; 1; 0`,
+          `0; 1; −2; 2; 5; −17`
+        ],
+        answer: 0,
+        explanation: `Sắp xếp giảm dần: 5 &gt; 2 &gt; 1 &gt; 0 &gt; −2 &gt; −17.`
+      },
+      {
+        id: 18,
+        question: `Bảng sau chỉ nhiệt độ trung bình của 4 hành tinh: Sao Mộc −150°C; Sao Hải Vương −220°C; Sao Hỏa −180°C; Sao Thiên Vương −214°C. Hỏi hành tinh nào lạnh nhất?`,
+        options: [`Sao Mộc`, `Sao Hải Vương`, `Sao Hỏa`, `Sao Thiên Vương`],
+        answer: 1,
+        explanation: `Nhiệt độ thấp nhất là −220°C của Sao Hải Vương nên Sao Hải Vương lạnh nhất.`
+      },
+      {
+        id: 20,
+        question: `Tập hợp các số nguyên kí hiệu là:`,
+        options: [`ℕ`, `ℕ*`, `ℤ*`, `ℤ`],
+        answer: 3,
+        explanation: `Tập hợp các số nguyên được kí hiệu là ℤ.`
+      },
+      {
+        id: 21,
+        question: `Tổng các số nguyên x thỏa mãn −10 &lt; x ≤ 13 là:`,
+        options: [`33`, `47`, `2<sup>3</sup>`, `46`],
+        answer: 3,
+        explanation: `x ∈ {−9; −8; …; 13}. Tổng các số âm là −45, tổng các số dương là 91. Vậy tổng = −45 + 91 = 46.`
+      },
+      {
+        id: 22,
+        question: `Số đối của (−18) là:`,
+        options: [`81`, `18`, `−18`, `−81`],
+        answer: 1,
+        explanation: `Số đối của −18 là 18.`
+      },
+      {
+        id: 23,
+        question: `Tập hợp các số nguyên gồm:`,
+        options: [
+          `các số nguyên âm, số 0 và các số nguyên dương`,
+          `số 0 và các số nguyên âm`,
+          `các số nguyên âm và các số nguyên dương`,
+          `số 0 và các số nguyên dương`
+        ],
+        answer: 0,
+        explanation: `ℤ = {…; −2; −1; 0; 1; 2; …} gồm số nguyên âm, số 0 và số nguyên dương.`
+      },
+      {
+        id: 24,
+        question: `Cho a là số nguyên âm, khẳng định nào sau đây là sai?`,
+        options: [`−a &gt; 0`, `−a &lt; 0`, `a<sup>2</sup> &gt; 0`, `a<sup>3</sup> &lt; 0`],
+        answer: 1,
+        explanation: `a là số nguyên âm nên −a là số dương, do đó −a &lt; 0 là sai.`
+      },
+      {
+        id: 25,
+        question: `Cho a, b là hai số nguyên âm, khẳng định nào sau đây là đúng?`,
+        options: [`ab &gt; 0`, `ab &lt; 0`, `a + b &gt; 0`, `a + b ∈ ℕ`],
+        answer: 0,
+        explanation: `Tích hai số nguyên âm là số nguyên dương: ab &gt; 0.`
+      },
+      {
+        id: 26,
+        question: `Cho tập hợp A = {−3; 2; 0; −1; 5; 7}. Viết tập hợp B gồm các phần tử là số đối của các phần tử trong A.`,
+        options: [
+          `B = {3; −2; 0; 1; −5; 7}`,
+          `B = {3; −2; 0; −5; −7}`,
+          `B = {3; −2; 0; 1; −5; −7}`,
+          `B = {−3; 2; 0; 1; −5; −7}`
+        ],
+        answer: 2,
+        explanation: `Số đối của −3 là 3; của 2 là −2; của 0 là 0; của −1 là 1; của 5 là −5; của 7 là −7. Vậy B = {3; −2; 0; 1; −5; −7}.`
+      },
+      {
+        id: 27,
+        question: `Kết luận nào sau đây là đúng?`,
+        options: [
+          `a − (b − c) = a + b + c`,
+          `a − (b − c) = a − b − c`,
+          `a − (b − c) = −a − b − c`,
+          `a − (b − c) = a − b + c`
+        ],
+        answer: 3,
+        explanation: `Quy tắc dấu ngoặc: a − (b − c) = a − b + c.`
+      },
+      {
+        id: 28,
+        question: `Nếu x · y &gt; 0 thì:`,
+        options: [`x, y cùng dấu`, `x &gt; y`, `x, y khác dấu`, `x &lt; y`],
+        answer: 0,
+        explanation: `Tích của hai số lớn hơn 0 khi hai số cùng dấu (cùng âm hoặc cùng dương).`
+      },
+      {
+        id: 29,
+        question: `Giá trị của (−3)<sup>3</sup> là:`,
+        options: [`−27`, `27`, `−9`, `9`],
+        answer: 0,
+        explanation: `(−3)³ = (−3) × (−3) × (−3) = −27.`
+      },
+      {
+        id: 30,
+        question: `Tổng của hai số nguyên âm là:`,
+        options: [`1`, `0`, `một số nguyên âm`, `một số nguyên dương`],
+        answer: 2,
+        explanation: `Tổng của hai số nguyên âm luôn là một số nguyên âm.`
+      },
+      {
+        id: 31,
+        question: `Số đối của (−a) là:`,
+        options: [`−a`, `a`, `0`, `Kết quả khác`],
+        answer: 1,
+        explanation: `Số đối của −a là a.`
+      },
+      {
+        id: 32,
+        question: `Cho −5 − x = −11 thì x bằng:`,
+        options: [`6`, `−6`, `16`, `−16`],
+        answer: 0,
+        explanation: `−5 − x = −11 ⇒ −x = −11 + 5 = −6 ⇒ x = 6.`
+      },
+      {
+        id: 33,
+        question: `Giá trị nào dưới đây của x thỏa mãn −6(x + 7) = 96?`,
+        options: [`95`, `−16`, `96`, `−23`],
+        answer: 3,
+        explanation: `−6(x + 7) = 96 ⇒ x + 7 = 96 : (−6) = −16 ⇒ x = −23.`
+      },
+      {
+        id: 34,
+        question: `Tính nhanh 171 + [(−53) + 96 + (−171)].`,
+        options: [`−149`, `43`, `149`, `−43`],
+        answer: 1,
+        explanation: `171 + (−171) = 0; còn lại 96 + (−53) = 43.`
+      },
+      {
+        id: 36,
+        question: `Hình vuông có cạnh 5cm thì chu vi và diện tích của nó lần lượt là:`,
+        options: [`20cm và 25cm`, `20cm và 25cm²`, `25cm² và 20cm`, `20cm và 10cm²`],
+        answer: 1,
+        explanation: `Chu vi = 4 × 5 = 20cm; diện tích = 5² = 25cm².`
+      },
+      {
+        id: 37,
+        question: `Hình thoi có độ dài hai đường chéo lần lượt là 10cm và 15cm thì diện tích của nó là:`,
+        options: [`300cm²`, `150cm²`, `75cm²`, `25cm²`],
+        answer: 2,
+        explanation: `Diện tích hình thoi = (10 × 15) : 2 = 75cm².`
+      },
+      {
+        id: 38,
+        question: `Hình bình hành có diện tích 50cm² và một cạnh là 10cm thì chiều cao tương ứng với cạnh đó là:`,
+        options: [`5cm`, `10cm`, `25cm`, `50cm`],
+        answer: 0,
+        explanation: `Chiều cao = diện tích : cạnh = 50 : 10 = 5cm.`
+      },
+      {
+        id: 39,
+        question: `Hình thang có diện tích 50cm² và có độ dài đường cao là 5cm thì tổng hai cạnh đáy của hình thang đó bằng?`,
+        options: [`5cm`, `10cm`, `15cm`, `20cm`],
+        answer: 3,
+        explanation: `Diện tích hình thang = (a + b) × h : 2. Suy ra a + b = 2 × 50 : 5 = 20cm.`
+      },
+      {
+        id: 40,
+        question: `Diện tích hình chữ nhật ABCD có AB = 4cm, AD = 5cm là:`,
+        options: [`10cm²`, `40cm²`, `9cm²`, `20cm²`],
+        answer: 3,
+        explanation: `Diện tích hình chữ nhật = 4 × 5 = 20cm².`
+      },
+      {
+        id: 41,
+        question: `Hình thoi có độ dài hai đường chéo là 30m và 20m có diện tích là:`,
+        options: [`400m²`, `300m²`, `500m²`, `600m²`],
+        answer: 1,
+        explanation: `Diện tích hình thoi = (30 × 20) : 2 = 300m².`
+      },
+      {
+        id: 42,
+        question: `Hình bình hành có độ dài cạnh 10m và chiều cao tương ứng 6m, có diện tích là:`,
+        options: [`30m²`, `25m²`, `50m²`, `60m²`],
+        answer: 3,
+        explanation: `Diện tích hình bình hành = 10 × 6 = 60m².`
+      },
+      {
+        id: 43,
+        question: `Diện tích của một khu vườn hình chữ nhật có chiều rộng 25m, chiều dài bằng <span class="frac"><span class="num">7</span><span class="den">5</span></span> chiều rộng là:`,
+        options: [`437,5m²`, `750m²`, `875m²`, `650m²`],
+        answer: 2,
+        explanation: `Chiều dài = 25 × 7 : 5 = 35m. Diện tích = 25 × 35 = 875m².`
+      },
+      {
+        id: 44,
+        question: `Hình thang cân có độ dài hai cạnh đáy và chiều cao lần lượt là 40m, 30m và 25m. Diện tích của hình thang đó là:`,
+        options: [`95m`, `120m`, `875m²`, `8750m²`],
+        answer: 2,
+        explanation: `Diện tích = (40 + 30) × 25 : 2 = 875m².`
+      },
+      {
+        id: 45,
+        question: `Cho hình thang cân PQRS có độ dài đáy PQ = 20cm, đáy RS ngắn hơn đáy PQ là 12cm, độ dài cạnh bên PS bằng một nửa độ dài đáy PQ. Chu vi của hình thang PQRS là:`,
+        options: [`46m`, `44m`, `40m`, `48m`],
+        answer: 3,
+        explanation: `RS = 20 − 12 = 8cm; PS = QR = 20 : 2 = 10cm. Chu vi = 20 + 8 + 10 + 10 = 48cm.`
+      },
+      {
+        id: 46,
+        question: `Bạn Hoa làm một khung ảnh có dạng hình chữ nhật PQRS với PQ = 18cm và PS = 24cm. Độ dài viền khung ảnh bạn Hoa đã làm là:`,
+        options: [`42cm`, `84m`, `40cm`, `80cm`],
+        answer: 1,
+        explanation: `Độ dài viền = chu vi hình chữ nhật = 2 × (18 + 24) = 84cm.`
+      },
+      {
+        id: 47,
+        question: `Một mảnh vườn hình chữ nhật có diện tích là 3600m², chiều rộng 40m. Chu vi mảnh vườn là:`,
+        options: [`130cm`, `150cm`, `260cm`, `250cm`],
+        answer: 2,
+        explanation: `Chiều dài = 3600 : 40 = 90m. Chu vi = 2 × (90 + 40) = 260m.`
+      },
+      {
+        id: 48,
+        question: `Sân nhà bác Hùng hình chữ nhật có chiều dài 12m và chiều rộng 9m. Bác Hùng mua loại gạch lát nền hình vuông có cạnh 0,6m. Hỏi bác Hùng cần mua bao nhiêu viên gạch để đủ lát sân?`,
+        options: [`260 viên`, `280 viên`, `300 viên`, `320 viên`],
+        answer: 2,
+        explanation: `Diện tích sân = 12 × 9 = 108m². Diện tích một viên gạch = 0,6² = 0,36m². Số viên gạch = 108 : 0,36 = 300 viên.`
+      },
+      {
+        id: 49,
+        question: `Hình bình hành có độ dài một cạnh bằng 10cm và chiều cao tương ứng bằng 5cm thì diện tích của hình bình hành đó gấp mấy lần diện tích hình vuông có cạnh 5cm?`,
+        options: [`2`, `3`, `4`, `5`],
+        answer: 0,
+        explanation: `Diện tích hình bình hành = 10 × 5 = 50cm²; diện tích hình vuông = 5 × 5 = 25cm². Vậy gấp 50 : 25 = 2 lần.`
+      },
+      {
+        id: 51,
+        question: `Diện tích hình tô đậm là (hình chữ nhật lớn 30cm × 10cm, hình chữ nhật trắng bên trong 8cm × 4cm):`,
+        options: [`300cm²`, `268cm²`, `80cm²`, `240cm²`],
+        answer: 1,
+        explanation: `Diện tích hình lớn = 30 × 10 = 300cm². Diện tích hình trắng = 8 × 4 = 32cm². Diện tích tô đậm = 300 − 32 = 268cm².`
+      },
+      {
+        id: 52,
+        question: `Hình tam giác đều có mấy trục đối xứng?`,
+        options: [`1`, `2`, `3`, `0`],
+        answer: 2,
+        explanation: `Tam giác đều có 3 trục đối xứng (mỗi đường trung trực của một cạnh là một trục đối xứng).`
+      }
+    ];
+
+    // ============================================================
+    //  TRẠNG THÁI GAME
+    // ============================================================
+    const MAX_ROUNDS = 7;
+    let usedIds = JSON.parse(localStorage.getItem('tt6a3_usedIds') || '[]');
+    let roundNumber = parseInt(localStorage.getItem('tt6a3_round') || '1', 10);
+    let leaderboard = JSON.parse(localStorage.getItem('tt6a3_leaderboard') || '[]');
+    let currentRound = null;
+
+    function saveState() {
+      localStorage.setItem('tt6a3_usedIds', JSON.stringify(usedIds));
+      localStorage.setItem('tt6a3_round', roundNumber);
+      localStorage.setItem('tt6a3_leaderboard', JSON.stringify(leaderboard));
+    }
+
+    // ============================================================
+    //  TIỆN ÍCH
+    // ============================================================
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function updateWelcome() {
+      const el = document.getElementById('welcomeRound');
+      if (roundNumber > MAX_ROUNDS) {
+        el.textContent = `Đã hoàn thành ${MAX_ROUNDS} lượt`;
+      } else {
+        el.textContent = `Lượt chơi: ${roundNumber} / ${MAX_ROUNDS}`;
+      }
+    }
+
+    // ============================================================
+    //  BẮT ĐẦU LƯỢT CHƠI
+    // ============================================================
+    function startRound() {
+      if (roundNumber > MAX_ROUNDS) {
+        showScreen('screen-end');
+        return;
+      }
+
+      let available = bank.filter(q => !usedIds.includes(q.id));
+      if (available.length < 5) {
+        usedIds = [];
+        roundNumber = 1;
+        available = bank.slice();
+        saveState();
+      }
+
+      shuffle(available);
+      const picked = available.slice(0, 5);
+
+      currentRound = {
+        questions: picked,
+        answers: new Array(5).fill(null),
+        currentIndex: 0,
+        score: 0,
+        timeUsed: 0,
+        elapsed: 0,          // đồng hồ đếm xuôi
+        finished: false,
+        timerId: null
+      };
+
+      picked.forEach(q => {
+        if (!usedIds.includes(q.id)) usedIds.push(q.id);
+      });
+      saveState();
+
+      document.getElementById('quizRound').textContent = `Lượt ${roundNumber}/${MAX_ROUNDS}`;
+      document.getElementById('timer').textContent = '⏱ 00:00';
+      showScreen('screen-quiz');
+      renderQuiz();
+      startTimer();
+    }
+
+    // ============================================================
+    //  ĐỒNG HỒ ĐẾM XUÔI
+    // ============================================================
+    function startTimer() {
+      if (currentRound.timerId) clearInterval(currentRound.timerId);
+      currentRound.timerId = setInterval(() => {
+        if (!currentRound || currentRound.finished) return;
+        currentRound.elapsed++;
+        document.getElementById('timer').textContent = '⏱ ' + formatTime(currentRound.elapsed);
+      }, 1000);
+    }
+
+    // ============================================================
+    //  RENDER CÂU HỎI (kèm feedback đúng/sai)
+    // ============================================================
+    function renderQuiz() {
+      if (!currentRound) return;
+      const q = currentRound.questions[currentRound.currentIndex];
+      const selected = currentRound.answers[currentRound.currentIndex];
+      const answered = selected !== null;
+      const correctIdx = q.answer;
+
+      document.getElementById('quizProgress').textContent = `Câu ${currentRound.currentIndex + 1}/5`;
+      document.getElementById('questionText').innerHTML = q.question;
+
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        if (answered) {
+          if (idx === correctIdx) btn.classList.add('correct');
+          else if (idx === selected) btn.classList.add('wrong');
+          btn.disabled = true;
+        } else if (selected === idx) {
+          btn.classList.add('selected');
+        }
+        btn.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + idx)}</span> <span>${opt}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optionsDiv.appendChild(btn);
+      });
+
+      // Hiện feedback ĐÚNG / SAI
+      const feedbackEl = document.getElementById('feedback');
+      if (answered) {
+        if (selected === correctIdx) {
+          feedbackEl.className = 'feedback correct';
+          feedbackEl.innerHTML = `✅ Chính xác! Đáp án đúng là <strong>${String.fromCharCode(65 + correctIdx)}</strong>.`;
+        } else {
+          feedbackEl.className = 'feedback wrong';
+          feedbackEl.innerHTML = `❌ Sai rồi! Đáp án đúng là <strong>${String.fromCharCode(65 + correctIdx)}</strong>.`;
+        }
+      } else {
+        feedbackEl.className = 'feedback';
+        feedbackEl.innerHTML = '';
+      }
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (answered) {
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = currentRound.currentIndex === 4 ? '🏁 Kết thúc' : '➡️ Câu tiếp theo';
+      } else {
+        nextBtn.style.display = 'none';
+      }
+    }
+
+    function selectOption(idx) {
+      if (!currentRound || currentRound.finished) return;
+      if (currentRound.answers[currentRound.currentIndex] !== null) return;
+      currentRound.answers[currentRound.currentIndex] = idx;
+      renderQuiz();
+    }
+
+    function nextQuestion() {
+      if (!currentRound || currentRound.finished) return;
+      if (currentRound.currentIndex < 4) {
+        currentRound.currentIndex++;
+        renderQuiz();
+      } else {
+        finishRound();
+      }
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+
+    function confirmEndEarly() {
+      if (!currentRound || currentRound.finished) return;
+      if (confirm('Bạn có chắc muốn kết thúc lượt chơi sớm không?')) {
+        finishRound();
+      }
+    }
+
+    // ============================================================
+    //  KẾT THÚC LƯỢT
+    // ============================================================
+    function finishRound() {
+      if (!currentRound || currentRound.finished) return;
+      currentRound.finished = true;
+      clearInterval(currentRound.timerId);
+
+      const score = currentRound.questions.reduce((acc, q, i) => {
+        return acc + (currentRound.answers[i] === q.answer ? 1 : 0);
+      }, 0);
+
+      currentRound.score = score;
+      currentRound.timeUsed = currentRound.elapsed;
+
+      document.getElementById('resultScore').textContent = `${score}/5`;
+      document.getElementById('resultTime').textContent = `⏱ ${formatTime(currentRound.timeUsed)}`;
+      document.getElementById('teamName').value = '';
+      showScreen('screen-result');
+    }
+
+    // ============================================================
+    //  LƯU KẾT QUẢ & XẾP HẠNG
+    // ============================================================
+    function saveResult() {
+      const teamInput = document.getElementById('teamName');
+      const team = teamInput.value.trim() || 'Đội 6A3';
+
+      leaderboard.push({
+        team,
+        score: currentRound.score,
+        time: currentRound.timeUsed,
+        round: roundNumber,
+        date: new Date().toLocaleString('vi-VN')
+      });
+
+      leaderboard.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.time - b.time;
+      });
+
+      saveState();
+      renderLeaderboard();
+      showScreen('screen-leaderboard');
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboardBody');
+      tbody.innerHTML = '';
+      const top = leaderboard.slice(0, 10);
+      top.forEach((row, index) => {
+        const tr = document.createElement('tr');
+        if (index === 0) tr.classList.add('rank-1');
+        else if (index === 1) tr.classList.add('rank-2');
+        else if (index === 2) tr.classList.add('rank-3');
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${escapeHtml(row.team)}</td>
+          <td>${row.score}/5</td>
+          <td>${formatTime(row.time)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, function (m) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[m];
+      });
+    }
+
+    // ============================================================
+    //  XEM LẠI & GIẢI THÍCH
+    // ============================================================
+    function showReview() {
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+
+      currentRound.questions.forEach((q, i) => {
+        const userAns = currentRound.answers[i];
+        const correctAns = q.answer;
+
+        const item = document.createElement('div');
+        item.className = 'review-item';
+
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+          let cls = 'review-option';
+          if (idx === correctAns) cls += ' correct';
+          else if (idx === userAns && userAns !== correctAns) cls += ' wrong';
+          if (idx === userAns) cls += ' user-pick';
+          optionsHtml += `<div class="${cls}">${String.fromCharCode(65 + idx)}. ${opt}</div>`;
+        });
+
+        item.innerHTML = `
+          <div class="review-question">Câu ${i + 1}: ${q.question}</div>
+          <div class="review-options">${optionsHtml}</div>
+          <div class="explanation"><strong>Giải thích:</strong> ${q.explanation}</div>
+        `;
+        list.appendChild(item);
+      });
+
+      showScreen('screen-review');
+    }
+
+    // ============================================================
+    //  LƯỢT TIẾP THEO
+    // ============================================================
+    function nextRound() {
+      if (roundNumber >= MAX_ROUNDS) {
+        showScreen('screen-end');
+        return;
+      }
+      roundNumber++;
+      saveState();
+      startRound();
+    }
+
+    // ============================================================
+    //  RESET
+    // ============================================================
+    function resetGame() {
+      if (!confirm('Bạn có chắc muốn xoá toàn bộ tiến trình và chơi lại từ đầu?')) return;
+      if (currentRound && currentRound.timerId) clearInterval(currentRound.timerId);
+      usedIds = [];
+      roundNumber = 1;
+      leaderboard = [];
+      currentRound = null;
+      saveState();
+      updateWelcome();
+      showScreen('screen-welcome');
+    }
+
+    // ============================================================
+    //  KHỞI TẠO
+    // ============================================================
+    (function init() {
+      updateWelcome();
+      if (roundNumber > MAX_ROUNDS) {
+        showScreen('screen-end');
+      } else {
+        showScreen('screen-welcome');
+      }
+      renderLeaderboard();
+    })();
+  </script>
+</body>
+</html>
